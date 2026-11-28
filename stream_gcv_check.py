@@ -1,6 +1,6 @@
 """Локальная проверка потокового сглаживания Уиттекера с весами по давности и выбором λ по GCV.
 
-Запуск (из папки сборка/):
+Запуск из папки со скриптом:
     python stream_gcv_check.py > stream_gcv_results.txt
 
 Синтетика: ступень высоты 2 при t = 600, шум AR(1) с φ = 0,3 и инновациями с σ = 1,
@@ -150,7 +150,7 @@ def configure(window=None, length=None, seeds=None, step=None, phi=None, miss=No
 
 def parse_and_configure(argv=None):
     """Разобрать аргументы командной строки (значения по умолчанию совпадают с текстом статьи)."""
-    ap = argparse.ArgumentParser(description="Потоковое сглаживание Уиттекера, синтетика (статья 8)")
+    ap = argparse.ArgumentParser(description="Потоковое сглаживание Уиттекера, синтетический сценарий")
     ap.add_argument("--window", type=int, default=N, help="длина окна, точек (по умолчанию 300)")
     ap.add_argument("--length", type=int, default=T, help="длина ряда, точек (по умолчанию 1200)")
     ap.add_argument("--seeds", type=int, default=len(list(SEEDS)), help="число реализаций (по умолчанию 5)")
